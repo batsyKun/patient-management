@@ -3,7 +3,12 @@
     "allow": [
       "WebSearch",
       "WebFetch(domain:mvnrepository.com)",
-      "WebFetch(domain:repo1.maven.org)"
+      "WebFetch(domain:repo1.maven.org)",
+      "Bash(./patient-service/mvnw -pl patient-service spring-boot:run 2>&1 | tail -80)",
+      "Bash(./patient-service/mvnw -pl patient-service spring-boot:run 2>&1 | tail -30)",
+      "Bash(./patient-service/mvnw -pl patient-service spring-boot:run 2>&1 | head -80)",
+      "Bash(./patient-service/mvnw -pl patient-service spring-boot:run 2>&1 | grep -A 20 \"FailureAnalysisReporter\")",
+      "Bash(netstat -ano | grep :4000 | head -5)"
     ]
   }
 }
